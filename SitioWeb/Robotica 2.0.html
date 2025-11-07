@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Robotica 2.0</title>
+	<style>
+		:root{ --sidebar-width:220px; --accent:#2b8cff; --bg:#fafafa; --card:#fff; }
+		html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#111}
+		.site-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:linear-gradient(90deg,#e6f0ff, #ffffff);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+		.title-logo{display:flex;align-items:center;gap:16px}
+		h1{font-size:1.4rem;margin:0;color:#0b2f5a}
+		.logo{height:64px;width:auto}
+
+		.layout{display:flex;min-height:calc(100vh - 84px)}
+		.sidebar{width:var(--sidebar-width);background:var(--card);padding:18px;box-shadow:2px 0 6px rgba(11,47,90,0.04);box-sizing:border-box}
+		.sidebar ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+		.sidebar a{display:block;padding:10px 12px;border-radius:6px;color:var(--accent);text-decoration:none;font-weight:600;border:1px solid transparent}
+		.sidebar a:hover{background:rgba(43,140,255,0.08);border-color:rgba(43,140,255,0.12)}
+
+		.content{flex:1;padding:20px;box-sizing:border-box}
+		section{background:var(--card);padding:16px;border-radius:8px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+		h2{margin-top:0}
+
+		/* Canvas responsive */
+		#presentacionCanvas{max-width:100%;height:auto;border:1px solid #eee;border-radius:6px;background:#fff}
+
+		footer{padding:12px 20px;color:#666;font-size:.9rem}
+
+		/* Responsive */
+		@media (max-width:800px){
+			.layout{flex-direction:column}
+			.sidebar{width:100%;display:flex;overflow:auto}
+			.sidebar ul{flex-direction:row}
+			.sidebar a{white-space:nowrap}
+		}
+	</style>
+	<!--
+		Nota: El logo del robot Otto se carga directamente desde GitHub.
+		El CSS usa mix-blend-mode:multiply para eliminar el fondo blanco automáticamente.
+	-->
+</head>
+<body>
+	<header class="site-header">
+		<div class="title-logo">
+			<h1>Robótica 2.0</h1>
+			<svg class="logo" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Otto Robot">
+				<!-- Cabeza verde -->
+				<rect x="30" y="20" width="140" height="90" rx="15" fill="#7CB342"/>
+				<!-- Ojos -->
+				<circle cx="75" cy="60" r="22" fill="#37474F"/>
+				<circle cx="75" cy="60" r="16" fill="#263238"/>
+				<circle cx="125" cy="60" r="22" fill="#37474F"/>
+				<circle cx="125" cy="60" r="16" fill="#263238"/>
+				<!-- Cuerpo blanco -->
+				<rect x="40" y="120" width="120" height="100" rx="10" fill="#ECEFF1"/>
+				<!-- Piernas blancas -->
+				<rect x="50" y="230" width="40" height="40" rx="8" fill="#ECEFF1"/>
+				<rect x="110" y="230" width="40" height="40" rx="8" fill="#ECEFF1"/>
+				<!-- Detalles -->
+				<line x1="100" y1="140" x2="100" y2="200" stroke="#B0BEC5" stroke-width="3"/>
+			</svg>
+		</div>
+		<div style="font-size:.95rem;color:#345;">Material educativo y simuladores</div>
+	</header>
+
+	<div class="layout">
+		<nav class="sidebar" aria-label="Navegación principal">
+			<ul>
+				<li><a href="#presentacion">Presentación (Canvas)</a></li>
+				<li><a href="#videos">Vídeos</a></li>
+				<li><a href="#actividades">Actividades</a></li>
+				<li><a href="#simulador">Simulador (pendiente)</a></li>
+			</ul>
+		</nav>
+
+		<main class="content">
+					<section id="presentacion">
+						<h2>Presentación</h2>
+						<p>Área de presentación. Aquí se integra la presentación de Canva que me indicaste. Si el iframe no se puede mostrar por restricciones del navegador o del servicio, usa el enlace para abrirla en una nueva pestaña.</p>
+						<div style="display:flex;flex-direction:column;gap:10px">
+							<!-- Embed de Canva: usa el parámetro embed para mejorar compatibilidad. -->
+							<div style="aspect-ratio:16/9;max-width:100%;background:#f6f8fb;border-radius:8px;overflow:hidden;border:1px solid #eee;position:relative">
+								<iframe id="canvaFrame" title="Presentación Canva" src="https://www.canva.com/design/DAG15SVb-24/erkg-vWn1LdRB7OidaJ9KQ/view?embed" style="width:100%;height:100%;border:0" allowfullscreen loading="lazy" sandbox="allow-same-origin allow-scripts allow-popups"></iframe>
+								<div id="canvaFallback" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:#ffffff;gap:12px;color:#173057;font-weight:600">
+									<span>No se pudo cargar la presentación embebida.</span>
+									<span style="font-size:0.9rem;font-weight:400">Haz clic en el enlace para abrirla en una nueva pestaña.</span>
+								</div>
+							</div>
+
+							<div>
+								<a href="https://www.canva.com/design/DAG15SVb-24/erkg-vWn1LdRB7OidaJ9KQ/view?utm_content=DAG15SVb-24&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h0e36f9cb8b#1" target="_blank" rel="noreferrer" style="font-weight:600;color:var(--accent)">Abrir la presentación en Canva (nueva pestaña)</a>
+							</div>
+						</div>
+
+						<!-- Fallback canvas local (se mantiene como ejemplo). Puedes eliminarlo si no lo necesitas. -->
+						<canvas id="presentacionCanvas" width="800" height="420" style="display:none"></canvas>
+					</section>
+
+		<section id="videos">
+			<h2>Vídeos</h2>
+			<p>Video recomendado: Cómo eliminar League of Legends (YouTube).</p>
+			<div style="display:flex;flex-direction:column;gap:10px">
+				<a href="https://www.youtube.com/watch?v=FFBr-6MYcvU" target="_blank" rel="noreferrer" style="text-decoration:none">
+					<div style="aspect-ratio:16/9;max-width:100%;border-radius:8px;overflow:hidden;border:1px solid #eee;background:#000;position:relative;cursor:pointer">
+						<img src="https://img.youtube.com/vi/FFBr-6MYcvU/maxresdefault.jpg" alt="Miniatura del video" style="width:100%;height:100%;object-fit:cover">
+						<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3)">
+							<svg width="68" height="48" viewBox="0 0 68 48" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))">
+								<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"></path>
+								<path d="M 45,24 27,14 27,34" fill="#fff"></path>
+							</svg>
+						</div>
+					</div>
+				</a>
+				<a href="https://www.youtube.com/watch?v=FFBr-6MYcvU" target="_blank" rel="noreferrer" style="font-weight:600;color:var(--accent)">Ver en YouTube (clic en la miniatura o aquí)</a>
+			</div>
+		</section>			<section id="actividades">
+				<h2>Actividades</h2>
+				<p>Lista de actividades y recursos descargables.</p>
+				<ul>
+					<li>Actividad 1: Descripción breve</li>
+					<li>Actividad 2: Descripción breve</li>
+				</ul>
+			</section>
+
+			<section id="simulador">
+				<h2>Simulador</h2>
+				<p>Integramos el simulador de Wokwi para Arduino UNO. Si tu navegador o Wokwi bloquean el iframe, usa el enlace directo debajo.</p>
+				<div style="display:flex;flex-direction:column;gap:10px">
+					<!-- Wokwi permite modo embed agregando ?embed=1. Ajusta la URL si compartes un proyecto específico. -->
+					<div style="aspect-ratio:16/9;max-width:100%;border-radius:8px;border:1px solid #eee;overflow:hidden;background:#000">
+						<iframe title="Simulador Wokwi Arduino UNO" src="https://wokwi.com/projects/new/arduino-uno?embed=1" style="width:100%;height:100%;border:0" allowfullscreen sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts"></iframe>
+					</div>
+
+					<a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noreferrer" style="font-weight:600;color:var(--accent)">Abrir simulador en Wokwi (nueva pestaña)</a>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<footer>
+		© Robotica 2.0 — Diseño simple para navegar el material educativo
+	</footer>
+
+	<script>
+		// Dibujo sencillo en el canvas para mostrar que funciona
+		(function(){
+			const c = document.getElementById('presentacionCanvas');
+			if(!c) return;
+			const ctx = c.getContext('2d');
+			function draw(){
+				ctx.clearRect(0,0,c.width,c.height);
+				// fondo
+				ctx.fillStyle = '#ffffff';
+				ctx.fillRect(0,0,c.width,c.height);
+				// título
+				ctx.fillStyle = '#0b2f5a';
+				ctx.font = '28px Segoe UI, Roboto, Arial';
+				ctx.fillText('Bienvenidos a Robótica 2.0', 20, 60);
+				// círculo ejemplo
+				ctx.beginPath(); ctx.arc(120,160,44,0,Math.PI*2); ctx.fillStyle='#2b8cff33'; ctx.fill();
+				ctx.strokeStyle='#2b8cff'; ctx.lineWidth=3; ctx.stroke();
+				// instrucción
+				ctx.fillStyle='#333'; ctx.font='16px Segoe UI, Roboto';
+				ctx.fillText('Usa la barra lateral para navegar entre secciones.', 20, 220);
+			}
+			draw();
+			// redraw on resize to keep visual reasonably scaled
+			window.addEventListener('resize', draw);
+		})();
+
+		// Controla el fallback del iframe de Canva para avisar si la carga falla
+		(function(){
+			const frame = document.getElementById('canvaFrame');
+			const fallback = document.getElementById('canvaFallback');
+			if(!frame || !fallback) return;
+			let loaded = false;
+			frame.addEventListener('load', () => {
+				loaded = true;
+				fallback.style.display = 'none';
+			});
+			setTimeout(() => {
+				if (!loaded) {
+					fallback.style.display = 'flex';
+					fallback.setAttribute('role', 'status');
+				}
+			}, 4000);
+		})();
+
+		// Comportamiento: el logo ahora es SVG inline, no requiere manejo de errores
+		// (función removida)
+	</script>
+</body>
+</html>
+
